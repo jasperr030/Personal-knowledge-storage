@@ -1,10 +1,10 @@
 # 家里与公司 Codex 共用交接说明
 
-更新日期：2026-10-26。本文件随私人知识仓库版本控制，不依赖聊天记录。
+更新日期：2026-12-01。本文件随私人知识仓库版本控制，不依赖聊天记录。
 
 ## 给另一端 Codex 的起始提示
 
-> 请阅读本仓库 AGENTS.md、CONTEXT.md 和 docs/CODEX-HANDOFF.md。这个知识库同时收录生活、学习、兴趣、技术和个人工作经验。先检查 Git 状态和现有 MCP 连接，再继续任务。重要的新结论请整理到对应 Markdown，明确报告哪些内容已推送、哪些已在家里索引。
+> 请先检查 Git 状态并 fetch 对账，保留本地修改。阅读 AGENTS.md、CONTEXT.md、docs/CODEX-HANDOFF.md、.ai-sync/CURRENT-TASK.md 和 .ai-sync/HANDOFF-LOG.md，按当前接力任务推进。过程通信放入 .ai-sync/，已脱敏待核实的草稿放入 inbox/，正式成果按知识整理约定分类归档。完成后更新交接日志，等待用户审查 diff 并确认后再 commit、push。
 
 在其他工程中工作时，将本仓库的实际路径提供给 Codex，并要求显式读取这些文件。
 `AGENTS.md` 是项目约定文件，不等于全账号或所有聊天的自动共享记忆。
@@ -54,10 +54,11 @@ python3 ~/.config/personal-ai-kb/check.py
 
 ## 写笔记与更新检索
 
-1. 任一端把新知识整理为 Markdown；用户的长期偏好与架构变动同步到 `CONTEXT.md`。
-2. 检查 diff，提交需要分享的文件并 push。
-3. 另一端工作前 pull，获取相同版本的说明和笔记。
-4. 公司 push 后，家里的笔记 checkout 还需要手动拉取，随后运行中的服务最多五分钟内增量索引。
+1. 接力前读取 `.ai-sync/CURRENT-TASK.md` 和 `.ai-sync/HANDOFF-LOG.md`，先 fetch 对账；发现漏拉提交或分叉先报告，不强行覆盖。
+2. 过程通信只写 `.ai-sync/`；项目/任务先按 `.templates/work-project.md` 采集，已脱敏待核实线索暂存 `inbox/`（仍会索引），核实和脱敏审查通过后才独立归档到 `work/projects/`。后续分析与简历归档到 `work/career/`，无内容不建空目录。
+3. 本轮结束更新交接日志和必要的任务状态；长期偏好与架构变动仍同步到 `CONTEXT.md`，不要把过程聊天复制到长期知识。
+4. 报告 diff 与新增文件，等待用户审查脱敏和事实后明确确认，再 commit、push；区分本地、提交、推送、拉取和索引状态。
+5. 另一端确认差异后手动 pull。公司端推送并不等于家里已经拉取；运行中的服务扫描家里本地笔记，最多五分钟增量索引。`.ai-sync/` 与 `.templates/` 不进检索，跨端必须通过 Git 直接读这些文件。
 
 家里在服务工程目录运行：
 
